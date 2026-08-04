@@ -1,0 +1,274 @@
+/* Police Duty & Attendance Management System Styling */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  --police-navy: #0B3D91;
+  --police-navy-dark: #072559;
+  --police-navy-light: #1E40AF;
+  --police-accent: #FF9800;
+  --police-accent-hover: #F57C00;
+  --police-gold: #D97706;
+  --police-success: #10B981;
+  --police-danger: #EF4444;
+  --police-warning: #F59E0B;
+  --police-info: #06B6D4;
+  --police-bg-light: #F4F6FA;
+  --police-card-shadow: 0 10px 25px -5px rgba(11, 61, 145, 0.08), 0 8px 10px -6px rgba(11, 61, 145, 0.05);
+  --police-card-radius: 14px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 78px;
+}
+
+[data-bs-theme="dark"] {
+  --police-bg-light: #0f172a;
+  --police-card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--police-bg-light);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 61, 145, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 61, 145, 0.5);
+}
+
+/* Utility Classes */
+.bg-police-navy {
+  background-color: var(--police-navy) !important;
+}
+
+.text-police-navy {
+  color: var(--police-navy) !important;
+}
+
+.bg-police-accent {
+  background-color: var(--police-accent) !important;
+}
+
+.text-police-accent {
+  color: var(--police-accent) !important;
+}
+
+.bg-police-gradient {
+  background: linear-gradient(135deg, var(--police-navy) 0%, var(--police-navy-dark) 100%) !important;
+}
+
+.card-custom {
+  border: none;
+  border-radius: var(--police-card-radius);
+  box-shadow: var(--police-card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-custom-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px -5px rgba(11, 61, 145, 0.15);
+}
+
+.login-bg {
+  background: linear-gradient(135deg, rgba(7, 37, 89, 0.4) 0%, rgba(11, 61, 145, 0.3) 100%), 
+              url('/police-bg.png') center/cover no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+}
+
+[data-bs-theme="dark"] .glass-card {
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Sidebar Styling */
+.sidebar-container {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1040;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-collapsed {
+  width: var(--sidebar-collapsed-width) !important;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.93rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sidebar-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateX(4px);
+}
+
+.sidebar-link.active {
+  color: #ffffff;
+  background: linear-gradient(90deg, var(--police-accent) 0%, #F57C00 100%);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.35);
+  font-weight: 600;
+}
+
+/* Main Content Layout Adjustments */
+.main-wrapper {
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100vh;
+  padding-bottom: 70px;
+}
+
+.main-wrapper-collapsed {
+  margin-left: var(--sidebar-collapsed-width) !important;
+}
+
+@media (max-width: 991.98px) {
+  .sidebar-container {
+    transform: translateX(-100%);
+  }
+  .sidebar-mobile-open {
+    transform: translateX(0) !important;
+    width: 280px !important;
+  }
+  .main-wrapper, .main-wrapper-collapsed {
+    margin-left: 0 !important;
+    padding-bottom: 80px;
+  }
+}
+
+/* Navbar */
+.top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Stat Cards */
+.stat-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Police Badge SVG Animation */
+@keyframes badgePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.badge-pulse {
+  animation: badgePulse 3s infinite ease-in-out;
+}
+
+/* Tables */
+.table-police th {
+  background-color: var(--police-navy);
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  border: none;
+}
+
+[data-bs-theme="dark"] .table-police th {
+  background-color: #1e293b;
+}
+
+.table-police td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+/* Status Badges */
+.badge-status {
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.76rem;
+  letter-spacing: 0.3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Bottom Navigation Bar for Mobile */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  background: rgba(11, 61, 145, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.bottom-nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+  transition: all 0.2s ease;
+}
+
+.bottom-nav-link.active {
+  color: var(--police-accent);
+  font-weight: 700;
+}
+
+.bottom-nav-link svg {
+  font-size: 1.3rem;
+  margin-bottom: 2px;
+}
