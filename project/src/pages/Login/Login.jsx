@@ -75,10 +75,12 @@ const Login = () => {
       console.error("Authentication error:", error);
       const status = error.response?.status;
       let msg = "Invalid credentials. Please check your username and password.";
-      if (status === 403 || status === 401) {
+      if (error.code === "ECONNABORTED" || error.message?.toLowerCase().includes("timeout")) {
+        msg = "Server spin-up timeout. Backend on Render free tier takes about 1 minute to wake up from cold start. Please wait a few seconds and try logging in again.";
+      } else if (status === 403 || status === 401) {
         msg = "Incorrect username or password. Admin users login with their badge number (e.g. 2167). Constables use their buckle number in lowercase (e.g. bc-8890).";
       } else if (!error.response) {
-        msg = "Backend server is unavailable. Please ensure Spring Boot is running on port 8080.";
+        msg = "Backend server is waking up or unreachable. Render free tier backend takes ~1 minute on cold start. Please wait a moment and try again.";
       }
       setAuthError(msg);
     } finally {
@@ -165,6 +167,16 @@ const Login = () => {
             </div>
           </div>
 
+          {/* Render Backend Cold Start Disclaimer */}
+          <Alert variant="warning" className="border-warning border-opacity-25 bg-warning bg-opacity-10 text-dark py-2 mb-3 rounded-3 small">
+            <div className="d-flex gap-2 align-items-center">
+              <span className="spinner-grow spinner-grow-sm text-warning flex-shrink-0" role="status" />
+              <div>
+                <strong>Render Live Server Notice:</strong> Backend is hosted on Render (Free Tier). If server was idle, initial API call takes ~1 minute to wake up from cold start. Please wait a moment.
+              </div>
+            </div>
+          </Alert>
+
           {/* Login Hint */}
           <Alert variant="light" className="border py-2 mb-3 rounded-3 small">
             <div className="d-flex gap-2 align-items-start">
@@ -178,6 +190,16 @@ const Login = () => {
               </div>
             </div>
           </Alert>
+
+          {/* Loading Indicator for Backend Cold Start */}
+          {loading && (
+            <Alert variant="info" className="border-info border-opacity-25 bg-info bg-opacity-10 text-dark py-2 mb-3 rounded-3 small d-flex align-items-center gap-2">
+              <span className="spinner-border spinner-border-sm text-info flex-shrink-0" role="status" />
+              <div>
+                <strong>Connecting to Render Backend...</strong> Server is waking up (takes up to 1 minute on cold start). Please wait...
+              </div>
+            </Alert>
+          )}
 
           {/* Error Banner */}
           {authError && (

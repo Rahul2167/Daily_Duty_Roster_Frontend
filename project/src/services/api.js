@@ -7,7 +7,7 @@ const apiClient = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 10000,
+  timeout: 90000, // 90 seconds timeout to allow Render free tier backend cold start (~1 min)
 });
 
 // Interceptor for JWT auth token — skip Authorization header for auth/* endpoints
